@@ -1,0 +1,21 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test.mjs
+      - run: node cli.cjs --help
+      - run: node smoke.mjs
+      - name: Check browser workflow
+        run: |
+          google-chrome --headless --disable-gpu --virtual-time-budget=900000 --dump-dom "file://$PWD/smoke.html" > "$RUNNER_TEMP/result.html"
+          grep -q '<title>PASS</title>' "$RUNNER_TEMP/result.html"
