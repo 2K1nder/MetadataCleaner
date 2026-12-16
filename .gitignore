@@ -1,0 +1,8 @@
+node_modules/
+clean/
+smoke.html
+test-session/
+test-result.txt
+*.zip
+.env*
+.DS_Store
