@@ -1,0 +1,21 @@
+{
+  "name": "metadatacleaner",
+  "version": "3.0.0",
+  "private": true,
+  "main": "main.cjs",
+  "bin": {
+    "metadatacleaner": "cli.cjs"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "pdf-lib": "1.17.1",
+    "jsdom": "26.1.0"
+  },
+  "devDependencies": {
+    "electron": "41.10.7"
+  }
+}
